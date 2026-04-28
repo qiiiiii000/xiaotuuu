@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>云音乐 - 在线音乐播放器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 背景层 -->
+  <div id="bg-layer" class="bg-layer"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- 主容器 -->
+  <div class="container">
+    <!-- 头部 -->
+    <header class="header">
+      <h1 class="logo">🎵 云音乐</h1>
+      <div class="user-info">学号：2023XXXXXX  姓名：XXX</div>
+    </header>
+
+    <!-- 内容区域 -->
+    <div class="main-content">
+      <!-- 左侧：唱片区域 -->
+      <div class="disc-area">
+        <div class="disc-wrapper">
+          <div id="disc" class="disc">
+            <div class="disc-inner">
+              <img id="disc-cover" class="disc-cover" src="img/record0.jpg" alt="封面">
+            </div>
+          </div>
+          <!-- 唱针 -->
+          <div id="needle" class="needle needle-paused"></div>
+        </div>
+        <!-- 歌曲信息 -->
+        <div class="song-info">
+          <h2 id="song-name" class="song-name">起风了</h2>
+          <p id="song-artist" class="song-artist">买辣椒也用券</p>
+        </div>
+      </div>
+
+      <!-- 右侧：播放列表 / MV -->
+      <div class="side-panel">
+        <!-- 标签切换 -->
+        <div class="tab-header">
+          <span class="tab active" data-tab="playlist">播放列表</span>
+          <span class="tab" data-tab="mv">MV</span>
+        </div>
+        <!-- 播放列表 -->
+        <div id="playlist-panel" class="tab-content active">
+          <ul id="playlist" class="playlist">
+            <!-- JS动态生成 -->
+          </ul>
+        </div>
+        <!-- MV面板 -->
+        <div id="mv-panel" class="tab-content">
+          <div class="mv-list">
+            <!-- JS动态生成 -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MV视频弹窗 -->
+    <div id="mv-modal" class="mv-modal hidden">
+      <div class="mv-modal-content">
+        <div class="mv-modal-header">
+          <h3 id="mv-title">MV播放</h3>
+          <span id="mv-close" class="mv-close">&times;</span>
+        </div>
+        <video id="mv-video" class="mv-video" controls></video>
+      </div>
+    </div>
+
+    <!-- 底部播放控制栏 -->
+    <footer class="player-bar">
+      <!-- 进度条区域 -->
+      <div class="progress-area">
+        <span id="current-time" class="time">00:00</span>
+        <div class="progress-bar-wrapper">
+          <div id="progress-bar" class="progress-bar">
+            <div id="progress-buffer" class="progress-buffer"></div>
+            <div id="progress-fill" class="progress-fill"></div>
+            <div id="progress-thumb" class="progress-thumb"></div>
+          </div>
+        </div>
+        <span id="total-time" class="time">00:00</span>
+      </div>
+
+      <!-- 控制按钮区域 -->
+      <div class="controls">
+        <div class="controls-left">
+          <button id="btn-mode" class="btn ctrl-btn" title="播放模式">
+            <img src="img/mode1.png" alt="播放模式">
+          </button>
+          <button id="btn-prev" class="btn ctrl-btn" title="上一首">
+            <img src="img/上一首.png" alt="上一首">
+          </button>
+          <button id="btn-play" class="btn ctrl-btn btn-play" title="播放">
+            <img id="play-icon" src="img/继续播放.png" alt="播放">
+          </button>
+          <button id="btn-next" class="btn ctrl-btn" title="下一首">
+            <img src="img/下一首.png" alt="下一首">
+          </button>
+          <button id="btn-list" class="btn ctrl-btn" title="播放列表">
+            <img src="img/列表.png" alt="列表">
+          </button>
+        </div>
+        <div class="controls-right">
+          <button id="btn-volume" class="btn ctrl-btn" title="音量">
+            <img id="volume-icon" src="img/音量.png" alt="音量">
+          </button>
+          <div class="volume-slider-wrapper">
+            <div id="volume-bar" class="volume-bar">
+              <div id="volume-fill" class="volume-fill"></div>
+              <div id="volume-thumb" class="volume-thumb"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 播放列表侧边栏（移动端） -->
+  <div id="playlist-sidebar" class="playlist-sidebar hidden">
+    <div class="sidebar-header">
+      <h3>播放列表</h3>
+      <span id="sidebar-close" class="sidebar-close">&times;</span>
+    </div>
+    <ul id="sidebar-playlist" class="sidebar-playlist"></ul>
+  </div>
+  <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+  <!-- 音频元素 -->
+  <audio id="audio" preload="auto"></audio>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
